@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Content Hub">
+<meta name="theme-color" content="#0d0f14">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>KI Content Business Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161e;
+  --bg3: #1a1e2a;
+  --card: #1e2230;
+  --card2: #252a3a;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0f2f8;
+  --text2: #9ba3b8;
+  --text3: #6b7290;
+  --accent: #4f8fff;
+  --accent2: #3d7aff;
+  --green: #2ecc8a;
+  --green-bg: rgba(46,204,138,0.12);
+  --amber: #f5a623;
+  --amber-bg: rgba(245,166,35,0.12);
+  --coral: #ff6b6b;
+  --coral-bg: rgba(255,107,107,0.12);
+  --purple: #a78bfa;
+  --purple-bg: rgba(167,139,250,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  overflow-x: hidden;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,15,20,0.95);
+  border-bottom: 1px solid var(--border);
+  padding: env(safe-area-inset-top, 0px) 20px 0;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 12px;
+}
+
+.app-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.app-title span { color: var(--accent); font-style: italic; }
+
+.header-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid rgba(46,204,138,0.25);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text3);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  background: none;
+  border-top: none; border-left: none; border-right: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.15s;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+
+.content {
+  padding: 20px;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section { display: none; animation: fadeUp 0.2s ease; }
+.section.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1a2040 0%, #0f1a35 100%);
+  border: 1px solid rgba(79,143,255,0.25);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(79,143,255,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.hero-title { font-family: 'DM Serif Display', serif; font-size: 28px; line-height: 1.2; margin-bottom: 10px; }
+.hero-sub { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 12px; text-align: center; }
+.metric-val { font-size: 20px; font-weight: 600; line-height: 1; margin-bottom: 4px; }
+.metric-label { font-size: 11px; color: var(--text3); line-height: 1.3; }
+
+.steps {}
+.step { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+.step:last-child { border-bottom: none; padding-bottom: 0; }
+.step-num { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; background: var(--accent2); color: white; }
+.step-body { flex: 1; }
+.step-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.step-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.tag { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-top: 6px; font-weight: 500; }
+.tag-green { background: var(--green-bg); color: var(--green); }
+.tag-amber { background: var(--amber-bg); color: var(--amber); }
+.tag-blue { background: rgba(79,143,255,0.15); color: var(--accent); }
+.tag-purple { background: var(--purple-bg); color: var(--purple); }
+
+.price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+@media (max-width: 560px) { .price-grid { grid-template-columns: 1fr; } }
+
+.price-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 14px; }
+.price-card.featured { border-color: var(--accent); background: linear-gradient(135deg, #1a2040 0%, #0f1a35 100%); }
+.price-name { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+.price-amount { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--text); margin-bottom: 4px; }
+.price-amount span { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text3); }
+.price-features { list-style: none; margin-top: 12px; }
+.price-features li { font-size: 12px; color: var(--text2); padding: 4px 0; padding-left: 18px; position: relative; }
+.price-features li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 600; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 340px; }
+th { font-size: 11px; font-weight: 500; color: var(--text3); text-align: left; padding: 10px 12px; background: var(--card2); }
+td { padding: 12px; border-bottom: 1px solid var(--border); color: var(--text2); }
+tr:last-child td { border-bottom: none; }
+td:first-child { color: var(--text); font-weight: 500; }
+
+.platform-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: center; }
+.platform-row:last-child { border-bottom: none; }
+.platform-name { font-size: 14px; font-weight: 500; }
+.platform-desc { font-size: 13px; color: var(--text2); line-height: 1.4; }
+.platform-earn { font-size: 13px; font-weight: 600; color: var(--green); white-space: nowrap; text-align: right; }
+
+.prompt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; margin-top: 18px; }
+.prompt-header:first-child { margin-top: 0; }
+.prompt-label { font-size: 14px; font-weight: 500; }
+.prompt-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.copy-btn {
+  font-size: 12px; font-weight: 500; padding: 7px 14px;
+  border-radius: var(--radius-sm); border: 1px solid var(--border2);
+  background: var(--card2); color: var(--text2); cursor: pointer;
+  font-family: 'DM Sans', sans-serif; white-space: nowrap; transition: all 0.15s;
+}
+.copy-btn:active { transform: scale(0.96); }
+.copy-btn.done { background: var(--green-bg); color: var(--green); border-color: rgba(46,204,138,0.3); }
+
+.calc-group { margin-bottom: 20px; }
+.calc-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.calc-label { font-size: 14px; color: var(--text2); flex: 1; }
+.calc-num { font-size: 15px; font-weight: 600; color: var(--text); min-width: 80px; text-align: right; }
+
+input[type=range] {
+  -webkit-appearance: none; width: 100%; height: 4px;
+  background: var(--card2); border-radius: 2px; outline: none; flex: 2;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 24px; height: 24px;
+  background: var(--accent); border-radius: 50%; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(79,143,255,0.4);
+}
+
+.total-box {
+  background: linear-gradient(135deg, #1a2040 0%, #0f1a35 100%);
+  border: 1px solid rgba(79,143,255,0.25);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.total-label { font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+.total-amount { font-family: 'DM Serif Display', serif; font-size: 40px; color: var(--text); line-height: 1; }
+.stunden-label { font-size: 12px; color: var(--text3); margin-bottom: 4px; }
+.stunden-val { font-size: 20px; font-weight: 600; color: var(--accent); }
+
+.mini-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+.phase-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; display: flex; gap: 16px; align-items: flex-start; }
+.phase-num { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.phase-body { flex: 1; }
+.phase-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.phase-desc { font-size: 13px; color: var(--text2); line-height: 1.55; margin-bottom: 8px; }
+
+.legal-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.legal-item:last-child { border-bottom: none; }
+.legal-key { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.legal-val { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+/* Offline banner */
+.offline-bar {
+  display: none;
+  background: var(--amber-bg);
+  color: var(--amber);
+  text-align: center;
+  font-size: 12px;
+  padding: 6px;
+  border-bottom: 1px solid rgba(245,166,35,0.2);
+}
+.offline-bar.show { display: block; }
+
+::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="offline-bar" id="offlineBar">📵 Offline-Modus — alle Funktionen verfügbar</div>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="app-title">Content <span>Business</span></div>
+    <div class="header-badge">0€ Start</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('start',this)">🚀 Start</button>
+    <button class="tab" onclick="showTab('preise',this)">💰 Preise</button>
+    <button class="tab" onclick="showTab('plattformen',this)">🌐 Märkte</button>
+    <button class="tab" onclick="showTab('prompts',this)">💬 Prompts</button>
+    <button class="tab" onclick="showTab('rechner',this)">📊 Rechner</button>
+    <button class="tab" onclick="showTab('wachstum',this)">📈 Wachstum</button>
+    <button class="tab" onclick="showTab('recht',this)">⚖️ Recht</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- START -->
+  <div id="tab-start" class="section active">
+    <div class="hero">
+      <div class="hero-eyebrow">Dein Businessplan</div>
+      <div class="hero-title">KI-Content<br>Freelancing</div>
+      <div class="hero-sub">Nutze Claude als unsichtbares Produktionsteam. Du lieferst, Kunden zahlen — ohne Kapital, ohne Vorkenntnisse, sofort startbar.</div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-val" style="color:var(--green)">0 €</div><div class="metric-label">Startkapital</div></div>
+      <div class="metric"><div class="metric-val" style="color:var(--accent)">Tag 1</div><div class="metric-label">Erster Auftrag möglich</div></div>
+      <div class="metric"><div class="metric-val" style="color:var(--amber)">80€/h</div><div class="metric-label">Stundenlohn reif</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:rgba(79,143,255,0.15)">📋</div>Deine ersten 7 Tage</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Tag 1 — Profil anlegen</div><div class="step-desc">Kostenlose Accounts auf Fiverr und Upwork erstellen. Nische wählen: SEO-Artikel, Social Posts oder Produktbeschreibungen.</div><span class="tag tag-blue">⏱ 2 Stunden</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Tag 2 — Portfolio erstellen</div><div class="step-desc">3–5 Beispieltexte mit Claude erstellen. Verschiedene Branchen abdecken. Als Google Doc bereitstellen.</div><span class="tag tag-blue">⏱ 3 Stunden</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Tag 3–4 — Erste Angebote</div><div class="step-desc">10–15 Ausschreibungen auf Upwork anbieten. Fiverr-Gig mit Starter-Paket (25€) live schalten.</div><span class="tag tag-blue">⏱ 4 Stunden</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Tag 5 — Erste Aufträge</div><div class="step-desc">Auftrag → Prompt anpassen → Claude generiert → überarbeiten → liefern. Erste Sterne sammeln.</div><span class="tag tag-green">⏱ 30 Min./Auftrag</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Tag 6–7 — Preise erhöhen</div><div class="step-desc">Mit 5+ Bewertungen Preise verdoppeln. Stammkunden ansprechen und Retainer-Pakete anbieten.</div><span class="tag tag-amber">🔥 Skalierung beginnt</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:rgba(46,204,138,0.15)">💡</div>Warum das funktioniert</div>
+      <div style="font-size:14px;color:var(--text2);line-height:1.7">Unternehmen brauchen ständig Content — aber gute Texter sind teuer (80–150€/h) und langsam. Du lieferst das gleiche Ergebnis in 30 Minuten statt 3 Stunden. Mit 5 Bewertungen bist du im Algorithmus, mit 20 steigen Preise automatisch. Dein Vorteil: Geschwindigkeit + Konsistenz.</div>
+    </div>
+  </div>
+
+  <!-- PREISE -->
+  <div id="tab-preise" class="section">
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amount">25€ <span>/ Stück</span></div>
+        <ul class="price-features"><li>SEO-Artikel 500 Wörter</li><li>1 Revision</li><li>Lieferung 24h</li><li>Keyword-Optimierung</li></ul>
+      </div>
+      <div class="price-card featured">
+        <div class="price-name">Standard ⭐</div>
+        <div class="price-amount">75€ <span>/ Stück</span></div>
+        <ul class="price-features"><li>SEO-Artikel 1.000 Wörter</li><li>2 Revisionen</li><li>Lieferung 48h</li><li>Meta + Titel</li><li>5 Social Posts</li></ul>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Premium</div>
+        <div class="price-amount">199€ <span>/ Paket</span></div>
+        <ul class="price-features"><li>3 Artikel à 1.200 Wörter</li><li>Unbegr. Revisionen</li><li>Content-Strategie</li><li>15 Social Posts</li><li>Newsletter-Vorlage</li></ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--amber-bg)">🔄</div>Retainer-Pakete (monatlich)</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:14px">Das ist dein Skalierungshebel. Planbare Einnahmen, planbare Zeit.</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Paket</th><th>Inhalt</th><th>Preis</th><th>Zeit</th></tr></thead>
+        <tbody>
+          <tr><td>Mini</td><td>4 Artikel + 20 Posts</td><td style="color:var(--green);font-weight:600">249 €/Mo</td><td>~6h</td></tr>
+          <tr><td>Business</td><td>8 Artikel + 40 Posts + NL</td><td style="color:var(--green);font-weight:600">499 €/Mo</td><td>~10h</td></tr>
+          <tr><td>Agency</td><td>16 Artikel + 80 Posts + Strategie</td><td style="color:var(--green);font-weight:600">999 €/Mo</td><td>~18h</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--purple-bg)">🎯</div>Nischen-Preismultiplikatoren</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8">
+        <strong style="color:var(--text)">Generalist:</strong> 1× Basispreise<br>
+        <strong style="color:var(--text)">E-Commerce / Produkttexte:</strong> 1,5× — Hohe Nachfrage<br>
+        <strong style="color:var(--text)">Finanzen / Versicherungen:</strong> 2,5× — Komplexes Thema<br>
+        <strong style="color:var(--text)">Medizin / Gesundheit:</strong> 2× — YMYL-Content<br>
+        <strong style="color:var(--text)">Tech / SaaS:</strong> 2× — Technisches Know-how<br>
+        <strong style="color:var(--text)">Recht / Steuern:</strong> 3× — Seltenste, teuerste Nische
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATTFORMEN -->
+  <div id="tab-plattformen" class="section">
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:rgba(79,143,255,0.15)">🌐</div>Wo du sofort starten kannst</div>
+      <div class="platform-row"><div class="platform-name">Fiverr</div><div class="platform-desc">Größter Marktplatz. Kunden kommen zu dir. Ideal für Anfänger, keine Bewerbungen nötig.</div><div class="platform-earn">15–300€</div></div>
+      <div class="platform-row"><div class="platform-name">Upwork</div><div class="platform-desc">Hochwertigere Projekte. Bewerbungssystem. Bessere Langzeitbeziehungen.</div><div class="platform-earn">25–500€</div></div>
+      <div class="platform-row"><div class="platform-name">Contra</div><div class="platform-desc">Keine Provision! Wächst stark. Ideal für US-Kunden. Portfolio inklusive.</div><div class="platform-earn">0% Provision</div></div>
+      <div class="platform-row"><div class="platform-name">LinkedIn</div><div class="platform-desc">Direktzugang zu Entscheidern. Warm Outreach für Retainer-Kunden.</div><div class="platform-earn">Retainer</div></div>
+      <div class="platform-row"><div class="platform-name">Texbroker</div><div class="platform-desc">Kein Profil nötig, sofort starten. Gut für erste Bewertungen.</div><div class="platform-earn">2–8 Ct/Wort</div></div>
+      <div class="platform-row"><div class="platform-name">Facebook</div><div class="platform-desc">Gruppen: "Auftraggeber für Texter". Direktaufträge, keine Provision.</div><div class="platform-earn">Direkt</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--green-bg)">⭐</div>Nische = Gehalt</div>
+      <div style="font-size:14px;color:var(--text2);line-height:1.7">Generalist = günstig. Spezialist = teuer. Wähle eine Nische mit Grundinteresse: Fitness, Tech, E-Commerce, Immobilien, Finanzen. Kunden in Spezialnischen zahlen 2–3× mehr für dasselbe Wort.</div>
+    </div>
+  </div>
+
+  <!-- PROMPTS -->
+  <div id="tab-prompts" class="section">
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--purple-bg)">💬</div>Prompt-Bibliothek</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:4px">Ersetze [PLATZHALTER] und kopiere direkt in Claude.</div>
+
+      <div class="prompt-header"><div class="prompt-label">📝 SEO-Artikel</div><button class="copy-btn" onclick="cp('p1',this)">Kopieren</button></div>
+      <div class="prompt-box" id="p1">Schreibe einen SEO-optimierten Artikel auf Deutsch über [THEMA] für [ZIELGRUPPE].
+
+Fokus-Keyword: [KEYWORD]
+Wortanzahl: [WÖRTER]
+Ton: [professionell / locker / informativ]
+
+Struktur:
+- H1 mit Keyword
+- Meta-Beschreibung (155 Zeichen)
+- Einleitung mit Mehrwertversprechen
+- 4–6 H2-Abschnitte
+- Klarer Call-to-Action
+
+Schreibe menschlich. Keine Floskeln. Jeder Satz muss nützen.</div>
+
+      <div class="prompt-header"><div class="prompt-label">📱 Social-Media-Paket (5 Posts)</div><button class="copy-btn" onclick="cp('p2',this)">Kopieren</button></div>
+      <div class="prompt-box" id="p2">Erstelle 5 LinkedIn/Instagram-Posts für [MARKE] in der Branche [BRANCHE].
+
+Produkt: [BESCHREIBUNG]
+Ton: [authentisch / inspirierend / lehrreich]
+Ziel: [Follower / Leads / Engagement]
+
+Je Post:
+1. Hook (Zeile 1 verleitet zum Lesen)
+2. Inhalt (3–5 Sätze oder Liste)
+3. Call-to-Action
+4. 5 Hashtags
+
+Variiere: Storytelling, Tipps, Fragen, Zitat, Behind-the-Scenes.</div>
+
+      <div class="prompt-header"><div class="prompt-label">🛒 Produktbeschreibungen</div><button class="copy-btn" onclick="cp('p3',this)">Kopieren</button></div>
+      <div class="prompt-box" id="p3">Schreibe 3 Produktbeschreibungen für [PRODUKT] auf Deutsch.
+
+Details: [EIGENSCHAFTEN, MATERIAL, MASSE]
+Zielgruppe: [WER KAUFT?]
+Kanal: [Amazon / eigener Shop / Etsy]
+USP: [WAS MACHT ES BESONDERS?]
+
+Je Beschreibung:
+- Kurztitel (max. 80 Zeichen, mit Keyword)
+- Emotionale Einleitung (2 Sätze)
+- 5 Bullet-Points (Vorteile, nicht Features)
+- Call-to-Action</div>
+
+      <div class="prompt-header"><div class="prompt-label">📧 Newsletter</div><button class="copy-btn" onclick="cp('p4',this)">Kopieren</button></div>
+      <div class="prompt-box" id="p4">Schreibe einen Newsletter für [UNTERNEHMEN] über [THEMA].
+
+Zielgruppe: [LESER]
+Länge: ca. 300–500 Wörter
+Ton: [persönlich / professionell]
+Ziel: [Klicks / Loyalität / Verkäufe]
+
+Struktur:
+- Betreffzeile (max. 50 Zeichen)
+- Persönliche Begrüßung
+- Haupt-Story oder Tipp
+- Sekundärer Content-Block
+- Klarer CTA-Button-Text
+- Signatur</div>
+
+      <div class="prompt-header"><div class="prompt-label">🔍 Upwork-Bewerbung</div><button class="copy-btn" onclick="cp('p5',this)">Kopieren</button></div>
+      <div class="prompt-box" id="p5">Schreibe eine Upwork-Bewerbung für ein [PROJEKTTYP]-Projekt.
+
+Kundenbedarf: [WAS STEHT IN DER AUSSCHREIBUNG?]
+Meine Erfahrung: Content-Ersteller mit KI-Tools, Fokus [NISCHE]
+Beispiele: [PORTFOLIO-LINK]
+
+Bewerbung soll:
+- Direkt auf Kundenproblem eingehen (Zeile 1!)
+- Meine Lösung kurz skizzieren
+- 1 konkretes Beispiel nennen
+- Mit Frage enden (zeigt Interesse)
+- Max. 150 Wörter, keine Floskeln</div>
+    </div>
+  </div>
+
+  <!-- RECHNER -->
+  <div id="tab-rechner" class="section">
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:rgba(79,143,255,0.15)">📊</div>Einkommensrechner</div>
+      <div class="calc-group">
+        <div class="calc-row"><div class="calc-label">Aufträge pro Woche</div><div class="calc-num" id="v-a">5</div></div>
+        <input type="range" id="sl-a" min="1" max="25" value="5" oninput="calc()">
+        <div style="height:14px"></div>
+        <div class="calc-row"><div class="calc-label">Ø Preis pro Auftrag</div><div class="calc-num" id="v-p">75 €</div></div>
+        <input type="range" id="sl-p" min="15" max="300" step="5" value="75" oninput="calc()">
+        <div style="height:14px"></div>
+        <div class="calc-row"><div class="calc-label">Retainer-Kunden</div><div class="calc-num" id="v-r">0</div></div>
+        <input type="range" id="sl-r" min="0" max="12" value="0" oninput="calc()">
+        <div style="height:14px"></div>
+        <div class="calc-row"><div class="calc-label">Ø Retainer-Wert</div><div class="calc-num" id="v-rp">249 €</div></div>
+        <input type="range" id="sl-rp" min="249" max="999" step="50" value="249" oninput="calc()">
+      </div>
+      <div class="total-box">
+        <div><div class="total-label">Monatliches Einkommen</div><div class="total-amount" id="r-total">1.625 €</div></div>
+        <div style="text-align:right"><div class="stunden-label">Stundenlohn</div><div class="stunden-val" id="r-sh">~54 €/h</div></div>
+      </div>
+      <div class="mini-metrics">
+        <div class="metric"><div class="metric-val" id="r-a" style="font-size:16px;color:var(--accent)">1.625 €</div><div class="metric-label">Auftragseinnahmen</div></div>
+        <div class="metric"><div class="metric-val" id="r-ret" style="font-size:16px;color:var(--green)">0 €</div><div class="metric-label">Retainer</div></div>
+        <div class="metric"><div class="metric-val" id="r-z" style="font-size:16px;color:var(--amber)">~30h</div><div class="metric-label">Zeitaufwand/Mo</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--green-bg)">📅</div>Realistische Meilensteine</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Zeitraum</th><th>Aufträge</th><th>Einkommen</th><th>Fokus</th></tr></thead>
+        <tbody>
+          <tr><td>Monat 1</td><td>5–10/Wo</td><td>500–1.000 €</td><td>Bewertungen</td></tr>
+          <tr><td>Monat 2–3</td><td>8–15/Wo</td><td>1.000–2.500 €</td><td>Preise hoch</td></tr>
+          <tr><td>Monat 4–6</td><td>Retainer</td><td>2.000–5.000 €</td><td>Stammkunden</td></tr>
+          <tr><td>Monat 7+</td><td>Agentur</td><td>5.000–15.000 €</td><td>Delegation</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- WACHSTUM -->
+  <div id="tab-wachstum" class="section">
+    <div class="phase-card"><div class="phase-num" style="background:var(--green-bg);color:var(--green)">1</div><div class="phase-body"><div class="phase-title">Phase 1 — Fundament</div><div class="phase-desc">5–10 Aufträge/Woche zu 25–75€. Prozesse perfektionieren, Bewertungen sammeln, Reaktionszeit unter 2h.</div><span class="tag tag-green">Ziel: 500–1.000 €/Monat</span></div></div>
+    <div class="phase-card"><div class="phase-num" style="background:var(--amber-bg);color:var(--amber)">2</div><div class="phase-body"><div class="phase-title">Phase 2 — Spezialisierung</div><div class="phase-desc">Nische festigen, Preise auf 75–150€ erhöhen. Erste Retainer-Kunden gewinnen. Portfolio-Seite auf Notion erstellen.</div><span class="tag tag-amber">Ziel: 1.500–3.000 €/Monat</span></div></div>
+    <div class="phase-card"><div class="phase-num" style="background:rgba(79,143,255,0.15);color:var(--accent)">3</div><div class="phase-body"><div class="phase-title">Phase 3 — Systeme</div><div class="phase-desc">Mini-Agentur aufbauen. Andere Freelancer subkontraktieren. Pakete standardisieren, Onboarding automatisieren.</div><span class="tag tag-blue">Ziel: 3.000–8.000 €/Monat</span></div></div>
+    <div class="phase-card"><div class="phase-num" style="background:var(--purple-bg);color:var(--purple)">4</div><div class="phase-body"><div class="phase-title">Phase 4 — Leverage</div><div class="phase-desc">White-Label für andere Agenturen. Eigene digitale Produkte (Prompt-Pakete, Kurse). Passive Einnahmen.</div><span class="tag tag-purple">Ziel: 8.000–20.000 €/Monat</span></div></div>
+    <div class="card" style="margin-top:6px">
+      <div class="card-title"><div class="icon" style="background:var(--coral-bg)">🛠</div>Tools (alle kostenlos)</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tool</th><th>Zweck</th><th>Kosten</th></tr></thead>
+        <tbody>
+          <tr><td>Claude.ai</td><td>Content-Produktion</td><td>Gratis / 20€ Pro</td></tr>
+          <tr><td>Notion</td><td>Portfolio + Planung</td><td>Gratis</td></tr>
+          <tr><td>Canva</td><td>Social Media Bilder</td><td>Gratis</td></tr>
+          <tr><td>Grammarly</td><td>Rechtschreibprüfung</td><td>Gratis</td></tr>
+          <tr><td>Trello</td><td>Auftrags-Tracking</td><td>Gratis</td></tr>
+          <tr><td>Invoice Ninja</td><td>Rechnungen stellen</td><td>Gratis</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- RECHT -->
+  <div id="tab-recht" class="section">
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:rgba(79,143,255,0.15)">⚖️</div>Rechtliches für Deutschland</div>
+      <div class="legal-item"><div class="legal-key">Gewerbe anmelden</div><div class="legal-val">Ab dem ersten Euro Pflicht. Kosten 10–65€ beim Gewerbeamt. Gewerbesteuer erst ab 24.500€ Gewinn/Jahr.</div></div>
+      <div class="legal-item"><div class="legal-key">Kleinunternehmerregelung</div><div class="legal-val">Bis 25.000€ Umsatz/Jahr keine Umsatzsteuer (§ 19 UStG). Auf Rechnungen: "Kein Ausweis von Umsatzsteuer gemäß § 19 UStG."</div></div>
+      <div class="legal-item"><div class="legal-key">Rechnungen stellen</div><div class="legal-val">Pflicht: Name + Adresse, Steuernummer, Datum, Leistung, Betrag. Tools: Invoice Ninja oder Lexoffice Starter (kostenlos).</div></div>
+      <div class="legal-item"><div class="legal-key">Steuern zurücklegen</div><div class="legal-val">Ca. 20–30% vom Gewinn für Einkommensteuer. Separates Konto empfohlen. Steuerberater ab ~2.000€/Monat sinnvoll.</div></div>
+      <div class="legal-item"><div class="legal-key">KI-generierter Content</div><div class="legal-val">Keine gesetzliche Kennzeichnungspflicht in DE (Stand 2025). Fiverr und Upwork erlauben KI-Nutzung bei eigener Qualitätssicherung.</div></div>
+      <div class="legal-item" style="border-bottom:none"><div class="legal-key">Krankenversicherung</div><div class="legal-val">Freiwillig gesetzlich (~220–400€/Mo). Künstlersozialkasse (KSK) prüfen — spart 50% der Beiträge für kreative Berufe.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:var(--green-bg)">✅</div>Start-Checkliste</div>
+      <div id="checks"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Service Worker registrieren
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// Offline-Erkennung
+function updateOnline() {
+  document.getElementById('offlineBar').classList.toggle('show', !navigator.onLine);
+}
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+updateOnline();
+
+// Tab-Navigation
+function showTab(name, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Einkommensrechner
+function calc() {
+  const a = +document.getElementById('sl-a').value;
+  const p = +document.getElementById('sl-p').value;
+  const r = +document.getElementById('sl-r').value;
+  const rp = +document.getElementById('sl-rp').value;
+  document.getElementById('v-a').textContent = a;
+  document.getElementById('v-p').textContent = p + ' €';
+  document.getElementById('v-r').textContent = r;
+  document.getElementById('v-rp').textContent = rp + ' €';
+  const auftrag = Math.round(a * 4.33 * p);
+  const ret = Math.round(r * rp);
+  const total = auftrag + ret;
+  const zeit = Math.round(a * 4.33 * 0.5 + r * (rp >= 999 ? 18 : rp >= 499 ? 10 : 6));
+  const sh = zeit > 0 ? Math.round(total / zeit) : 0;
+  document.getElementById('r-total').textContent = total.toLocaleString('de-DE') + ' €';
+  document.getElementById('r-sh').textContent = '~' + sh + ' €/h';
+  document.getElementById('r-a').textContent = auftrag.toLocaleString('de-DE') + ' €';
+  document.getElementById('r-ret').textContent = ret.toLocaleString('de-DE') + ' €';
+  document.getElementById('r-z').textContent = '~' + zeit + 'h';
+}
+calc();
+
+// Checkliste mit localStorage
+const ITEMS = [
+  'Fiverr-Account erstellt',
+  'Upwork-Account erstellt',
+  'Nische gewählt',
+  '3 Portfolio-Texte mit Claude erstellt',
+  'Fiverr-Gig live geschaltet',
+  '10 Upwork-Bewerbungen verschickt',
+  'Erste Bewertung erhalten',
+  'Preis auf 75€+ erhöht',
+  'Ersten Retainer-Kunden gewonnen',
+  'Gewerbe angemeldet'
+];
+
+function buildChecks() {
+  const saved = JSON.parse(localStorage.getItem('cb-checks') || '{}');
+  document.getElementById('checks').innerHTML = ITEMS.map((label, i) => `
+    <div onclick="toggleCheck(${i})" style="display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);${i===ITEMS.length-1?'border-bottom:none':''}">
+      <div style="width:22px;height:22px;border-radius:6px;border:1.5px solid ${saved[i]?'var(--green)':'var(--border2)'};background:${saved[i]?'var(--green-bg)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        ${saved[i]?'<span style="color:var(--green);font-size:13px;font-weight:700">✓</span>':''}
+      </div>
+      <div style="font-size:14px;color:${saved[i]?'var(--text3)':'var(--text)'};text-decoration:${saved[i]?'line-through':'none'}">${label}</div>
+    </div>`).join('');
+}
+
+function toggleCheck(i) {
+  const saved = JSON.parse(localStorage.getItem('cb-checks') || '{}');
+  saved[i] = !saved[i];
+  localStorage.setItem('cb-checks', JSON.stringify(saved));
+  buildChecks();
+}
+buildChecks();
+
+// Prompts kopieren
+function cp(id, btn) {
+  const text = document.getElementById(id).textContent;
+  const orig = btn.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Kopiert'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 2000);
+  }).catch(() => {
+    const r = document.createRange();
+    r.selectNode(document.getElementById(id));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(r);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    btn.textContent = '✓ Kopiert'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
